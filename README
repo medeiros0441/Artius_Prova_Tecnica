@@ -1,75 +1,84 @@
-# Prova Técnica – Cadastro de Produtos
 
-## Objetivo
-Avaliar lógica, boas práticas e familiaridade com tecnologias modernas, incluindo .NET Core, Entity Framework e React.
+Artius - Prova Técnica - Cadastro de Produtos
+Objetivo
+Avaliar lógica, boas práticas e conhecimento em .NET Core, Entity Framework e React.
+Desafio
 
-## Desafio
-Desenvolver uma **API REST** simples para cadastro de produtos, com front-end que consome essa API.
+Criar uma API REST para cadastro de produtos, consumida por um front-end React.
 
-## Tecnologias Utilizadas
+Frontend: https://artius-teste-tecnico-011321q.vercel.app/
 
-### Backend
-- **.NET 7** 
-- **Entity Framework Core**
-  - Banco: SQLite  
-- **Swagger** para documentação
-- Princípios **SOLID** aplicados:
-  - **Single Responsibility Principle**: Cada serviço e controller tem uma responsabilidade única relacionada a entidade.
-  - **Dependency Inversion Principle**: Controllers dependem de abstrações (`Services`)  
-- Estrutura modular:
-  - Pastas separadas para **Controllers**, **Services**, **DTOs**, **Models** e **Data**.
+Backend: https://artius-teste-tecnico-011321q.onrender.com/swagger/index.html
 
-### Frontend
-- **React**
-- **TailwindCSS** para estilos
-- **Axios** para consumo da API
-- **Componentes reutilizáveis**:
-  - Modal
-  - Toast (alerta)
-  - Loader
-  - Input com máscara para valores monetários
-- Rotas gerenciadas com **React Router**
-- Validações básicas e feedback visual ao usuário
+Tecnologias
+Backend
 
----
+.NET 7 e Entity Framework Core (SQLite)
 
-## Funcionalidades
+Swagger para documentação
 
-### Backend
-- **GET /Produto** – Lista todos os produtos
-- **POST /Produto** – Cadastra um novo produto
-- **GET /Produto/{id}** – Retorna produto por ID
-- **PUT /Produto/{id}** – Atualiza produto existente
-- **DELETE /Produto/{id}** – Remove produto
+SOLID aplicado:
 
-### Frontend
-- Listagem de produtos em tabela
-- Botão **Cadastrar Produto** abre modal para cadastro
-- Botão de **Excluir Produto** abre modal de confirmação
-- Validação de backend disponível (verifica se a API está online)
-- Inputs de preço com máscara para centavos
-- Feedback visual com **Toast**
+SRP: Cada controller e service tem responsabilidade única
 
----
+DIP: Controllers dependem de abstrações (Services)
 
-## Estrutura do Projeto
+Estrutura modular: Controllers, Services, DTOs, Models, Data
 
+Frontend
+
+React + TailwindCSS
+
+Axios para consumo da API
+
+Componentes reutilizáveis: Modal, Toast, Loader, Input com máscara
+
+Rotas gerenciadas com React Router
+
+Validações básicas e feedback visual ao usuário
+
+Funcionalidades
+Backend
+
+GET /Produto – Lista produtos
+
+POST /Produto – Cadastra produto
+
+GET /Produto/{id} – Consulta por ID
+
+PUT /Produto/{id} – Atualiza produto
+
+DELETE /Produto/{id} – Remove produto
+
+Frontend
+
+Listagem de produtos em tabela
+
+Modal de cadastro de produto
+
+Modal de confirmação para exclusão
+
+Inputs de preço com máscara
+
+Feedback com Toast
+
+Estrutura do Projeto
 ProdutoApi/
 │
-├── Controllers/ # API controllers
-├── DTOs/ # Data Transfer Objects
-├── Models/ # Modelos de dados
-├── Services/ # Lógica de negócios
-├── Data/ # DbContext e configuração de EF
-├── Migrations/ # Migrations do EF
-├── Program.cs # Configuração da aplicação
-└── ProdutoApi.csproj
+├─ Controllers/
+├─ DTOs/
+├─ Models/
+├─ Services/
+├─ Data/
+├─ Migrations/
+├─ Program.cs
+└─ ProdutoApi.csproj
+
 frontend/
 │
-├── components/ # Componentes React reutilizáveis
-│ ├── ui/ # Modal, Toast, Load, Inputs
-│ └── Header/Footer
-├── pages/ # Páginas: Produtos, Sobre
-├── utils/ # Axios instance, helpers
-└── App.jsx # Rotas e wrapper do projeto
-  
+├─ components/
+│  ├─ ui/        # Modal, Toast, Load, Inputs
+│  └─ Layout/    # Header/Footer
+├─ pages/        # Produtos, Sobre
+├─ utils/        # Axios, helpers
+└─ App.jsx       # Rotas e wrapper
