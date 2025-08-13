@@ -1,0 +1,22 @@
+version: "3.9"
+services:
+  backend:
+    build:
+      context: ..
+      dockerfile: DockerFile/Dockerfile-backend
+    volumes:
+      - ./Data:/app/Data
+      - ./ProdutoApi:/src/ProdutoApi
+    ports:
+      - "5074:8080"
+    depends_on:
+      - frontend
+
+  frontend:
+    build:
+      context: ..
+      dockerfile: DockerFile/Dockerfile-frontend
+    ports:
+      - "3000:3000"
+    stdin_open: true
+    tty: true

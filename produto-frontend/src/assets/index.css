@@ -1,0 +1,10 @@
+ 
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+:root {
+  --artius-green: #8AA21C;  /* Verde */
+  --artius-red: #E30613;    /* Vermelho */
+  --artius-blue: #0066B3;   /* Azul */
+}
