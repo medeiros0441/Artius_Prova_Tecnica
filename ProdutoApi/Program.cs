@@ -4,19 +4,23 @@ using ProdutoApi.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Logging para debug
+// Logging
 builder.Logging.ClearProviders();
 builder.Logging.AddConsole();
 
-// Adiciona o EF SQLite
+// Pega variáveis de ambiente
+var databasePath = Environment.GetEnvironmentVariable("DATABASE_PATH") ?? "./Data/ProdutosDB.db";
+var corsOrigin = Environment.GetEnvironmentVariable("CORS_ORIGIN") ?? "http://localhost:3000";
+
+// Configura EF SQLite
 builder.Services.AddDbContext<AppDbContext>(opt =>
-    opt.UseSqlite("Data Source=/app/Data/ProdutosDB.db"));
+    opt.UseSqlite($"Data Source={databasePath}"));
 
 // CORS
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowReact", policy =>
-        policy.WithOrigins("http://localhost:3000")
+        policy.WithOrigins(corsOrigin)
               .AllowAnyHeader()
               .AllowAnyMethod());
 });
@@ -35,19 +39,21 @@ var app = builder.Build();
 app.UseCors("AllowReact");
 
 // Swagger
-    app.UseSwagger();
-    app.UseSwaggerUI(c =>
-    {
-        c.SwaggerEndpoint("/swagger/v1/swagger.json", "Produto API V1");
-    });
+app.UseSwagger();
+app.UseSwaggerUI(c =>
+{
+    c.SwaggerEndpoint("/swagger/v1/swagger.json", "Produto API V1");
+});
 
 //app.UseHttpsRedirection();
 app.UseAuthorization();
 app.MapControllers();
+
+// Aplica migrations automaticamente
 using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-    db.Database.Migrate(); // Aplica todas as migrations automaticamente
+    db.Database.Migrate();
 }
 
 app.Run();
